@@ -96,9 +96,17 @@ $webui = Start-Process -FilePath (Join-Path $Root ".venv\Scripts\python.exe") `
 "webui pid=$($webui.Id)  ->  http://127.0.0.1:$WebuiPort/"
 
 $deadline = (Get-Date).AddSeconds(60)
+$webuiUp = $false
 while ((Get-Date) -lt $deadline) {
   try {
-    if ((Invoke-WebRequest -Uri "http://127.0.0.1:$WebuiPort/api/health" -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200) { break }
+    if ((Invoke-WebRequest -Uri "http://127.0.0.1:$WebuiPort/api/health" -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200) { $webuiUp = $true; break }
   } catch { Start-Sleep -Milliseconds 500 }
+}
+# Never print "ready" when uvicorn already died: a missing dependency (e.g. python-multipart)
+# kills the app at import time and the port simply never opens.
+if (-not $webuiUp) {
+  $errFile = Join-Path $Root "webui_run.err"
+  $tail = if (Test-Path $errFile) { (Get-Content $errFile -Tail 12) -join "`n" } else { "(no webui_run.err)" }
+  throw "webui did not become healthy on port $WebuiPort. Last lines of ${errFile}:`n$tail"
 }
 "ready. Ctrl+C or ./webui/stop_all.ps1 to stop."

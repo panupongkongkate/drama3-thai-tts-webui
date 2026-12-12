@@ -3,3 +3,10 @@ soundfile>=0.12
 scipy>=1.10
 psutil>=5.9
 pythainlp>=5.0
+fastapi>=0.110
+uvicorn[standard]>=0.27
+requests>=2.31
+# Required by FastAPI for the multipart voice-upload endpoint (/api/voices).
+# Without it the app raises at import time and uvicorn exits silently:
+#   RuntimeError: Form data requires "python-multipart" to be installed.
+python-multipart>=0.0.9

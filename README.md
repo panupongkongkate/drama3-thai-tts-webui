@@ -44,8 +44,10 @@ git lfs install
 git clone https://huggingface.co/SanookAi/drama-3-thai-anygpu D:\repos\drama-3-thai-anygpu
 cd D:\repos\drama-3-thai-anygpu
 python -m venv .venv
-.\.venv\Scripts\pip install -r requirements.txt fastapi "uvicorn[standard]" requests
+.\.venv\Scripts\pip install -r requirements.txt
 ```
+
+> `requirements.txt` รวม `fastapi`, `uvicorn[standard]`, `requests` และ **`python-multipart`** ไว้แล้ว — ตัวสุดท้ายจำเป็นสำหรับ endpoint อัปโหลดเสียง (`Form`/`File`); ถ้าขาด WebUI จะตายตั้งแต่ import และ **พอร์ต 8777 ไม่เปิด** (ดู Gotchas ข้อ 8)
 
 ### 2) วาง WebUI ทับ
 
@@ -104,6 +106,12 @@ Copy-Item .\scripts\async_orchestrator.py D:\repos\drama-3-thai-anygpu\scripts\ 
 6. **โคลนเสียงต้องมี transcript จริง** (ASR ถอดจากไฟล์เดียวกัน) — ใส่ placeholder แล้วเสียงเพี้ยน; อัปโหลด WAV ผ่าน multipart ได้ แต่ถ้าไฟล์เสียจะได้ `invalid WAV RIFF header`
 
 7. **รอบแรกหลังล้าง cache จะช้า ~46 วิ** (สร้าง `.ref_cache` / `.prefill_cache`) หลังจากนั้นเข้าที่ ~30–34 วิ
+
+8. **ติดตั้งไม่ครบ = WebUI ตายเงียบ ๆ** — ถ้าขาด `python-multipart` จะได้
+   ```
+   RuntimeError: Form data requires "python-multipart" to be installed.
+   ```
+   ใน `webui_run.err` แล้ว uvicorn ออกทันที (พอร์ต 8777 ไม่เปิด) — `start_all.ps1` เวอร์ชันนี้จะ `throw` พร้อมท้าย log แทนการพิมพ์ `ready` ทั้งที่ WebUI ไม่ขึ้น
 
 ## โครงสร้างไฟล์
 
