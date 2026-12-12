@@ -1,0 +1,414 @@
+{
+  "schema_version": 2,
+  "updated_date": "2026-12-07",
+  "project": "drama-3-thai-v2",
+  "tokenizer_validated_against": "pruned/C6b_iq2xs_tq6k.gguf (embedded tokenizer.json, 248044 vocab, 5741 Thai UTF-8 tokens)",
+  "respelling_policy": {
+    "default": "Unhyphenated Thai phonetic spelling with explicit linking vowels (e.g. คชสีห์ -> คดชะสี). Zero micro-pause tokens.",
+    "boundary_or_escalate": "Hyphenated Thai syllable split (e.g. ตา-กลม, ตาก-ลม, เห-รา, คด-ชะ-สี) ONLY for cross-syllable BPE ambiguity or Take-3 escalation.",
+    "forbidden": "NEVER insert ASCII spaces inside a Thai word respelling (byte-level BPE attaches space to the next Thai char and shatters known syllable tokens).",
+    "take1_selectivity": "Only entries with apply_on_take1=true are rewritten on Take 1; common/usually-correct words stay raw on Take 1 and escalate on Take 2/3 only if verified ASR catches an error."
+  },
+  "global_fixed": {
+    "คชสีห์": {"default": "คดชะสี", "escalate": "คด-ชะ-สี", "ipa": "kʰot3.tɕʰa3.siː4", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed", "note": "C6b benchmark 06_nj12_b020 misread raw คชสีห์ as คัชสี"},
+    "ราชสีห์": {"default": "ราดชะสี", "escalate": "ราด-ชะ-สี", "ipa": "raːt2.tɕʰa3.siː4", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "นรสิงห์": {"default": "นอระสิง", "escalate": "นอ-ระ-สิง", "ipa": "nɔː0.ra3.siŋ4", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "เหรา": {"default": "เหรา", "escalate": "เห-รา", "ipa": "heː4.raː0", "type": "himmapan", "apply_on_take1": false, "verified_count": 1, "status": "locked", "note": "C6b read raw เหรา correctly on 06_nj12_b020; escalate to เห-รา on fail"},
+    "ครุฑ": {"default": "ครุฑ", "escalate": "ครุด", "ipa": "kʰrut3", "type": "himmapan", "apply_on_take1": false, "verified_count": 1, "status": "locked"},
+    "กิเลน": {"default": "กิเลน", "escalate": "กิ-เลน", "ipa": "ki1.leːn0", "type": "himmapan", "apply_on_take1": false, "verified_count": 1, "status": "locked"},
+    "พญานาค": {"default": "พญานาค", "escalate": "พะยานาก", "ipa": "pʰa3.jaː0.naːk2", "type": "himmapan", "apply_on_take1": false, "verified_count": 1, "status": "locked"},
+    "เงาทมิฬ": {"default": "เงาทมิฬ", "escalate": "เงา-ทะมิน", "ipa": "ŋaw0.tʰa3.min0", "type": "himmapan", "apply_on_take1": false, "verified_count": 1, "status": "locked"},
+    "ทมิฬ": {"default": "ทะมิน", "escalate": "ทะ-มิน", "ipa": "tʰa3.min0", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 1, "status": "locked"},
+    "หิมพานต์": {"default": "หิมมะพาน", "escalate": "หิม-มะ-พาน", "ipa": "him4.ma3.pʰaːn0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "กินรี": {"default": "กินนะรี", "escalate": "กิน-นะ-รี", "ipa": "kin0.na3.riː0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "กินนร": {"default": "กินนอน", "escalate": "กิน-นอน", "ipa": "kin0.nɔːn0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "วารีกุญชร": {"default": "วารีกุนชอน", "escalate": "วารี-กุนชอน", "ipa": "waː0.riː0.kun0.tɕʰɔːn0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "อัปสร": {"default": "อับสอน", "escalate": "อับ-สอน", "ipa": "ʔap1.sɔːn4", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สุบรรณ": {"default": "สุบัน", "escalate": "สุ-บัน", "ipa": "su1.ban0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "เอราวัณ": {"default": "เอราวัน", "escalate": "เอ-รา-วัน", "ipa": "ʔeː0.raː0.wan0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "ทศกัณฐ์": {"default": "ทดสะกัน", "escalate": "ทด-สะ-กัน", "ipa": "tʰot3.sa1.kan0", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "หนุมาน": {"default": "หะนุมาน", "escalate": "หะ-นุ-มาน", "ipa": "ha1.nu3.maːn0", "type": "himmapan", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "มัจฉานุ": {"default": "มัดฉานุ", "escalate": "มัด-ฉา-นุ", "ipa": "mat3.tɕʰaː4.nu3", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สินธพ": {"default": "สินทบ", "escalate": "สิน-ทบ", "ipa": "sin4.tʰop3", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "ไกรสร": {"default": "ไกรสอน", "escalate": "ไกร-สอน", "ipa": "kraj0.sɔːn4", "type": "himmapan", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "กษัตริยาธิราช": {"default": "กะสัดตริยาทิราด", "escalate": "กะสัด-ตริยา-ทิราด", "ipa": "ka1.sat1.tri1.jaː0.tʰi3.raːt2", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "พิพิธภัณฑ์": {"default": "พิพิดทะพัน", "escalate": "พิพิด-ทะพัน", "ipa": "pʰi3.pʰit3.tʰa3.pʰan0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "เพชฌฆาต": {"default": "เพ็ดชะคาด", "escalate": "เพ็ด-ชะ-คาด", "ipa": "pʰet3.tɕʰa3.kʰaːt2", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สมรรถนะ": {"default": "สะมัดทะนะ", "escalate": "สะมัด-ทะนะ", "ipa": "sa1.mat3.tʰa3.na3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สมรรถภาพ": {"default": "สะมัดทะพาบ", "escalate": "สะมัด-ทะพาบ", "ipa": "sa1.mat3.tʰa3.pʰaːp2", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "กัลยาณมิตร": {"default": "กันละยานะมิด", "escalate": "กันละยา-นะมิด", "ipa": "kan0.la3.jaː0.na3.mit3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "มัคคุเทศก์": {"default": "มักคุเทด", "escalate": "มัก-คุ-เทด", "ipa": "mak3.kʰu3.tʰeːt2", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "อรรถรส": {"default": "อัดถะรด", "escalate": "อัด-ถะ-รด", "ipa": "ʔat1.tʰa1.rot3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สัตวแพทย์": {"default": "สัดตะวะแพด", "escalate": "สัดตะวะ-แพด", "ipa": "sat1.ta1.wa3.pʰɛːt2", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สรรพากร": {"default": "สันพากอน", "escalate": "สัน-พากอน", "ipa": "san4.pʰaː0.kɔːn0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สรรพคุณ": {"default": "สับพะคุน", "escalate": "สับ-พะ-คุน", "ipa": "sap1.pʰa3.kʰun0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "คฤหาสน์": {"default": "คะรึหาด", "escalate": "คะ-รึ-หาด", "ipa": "kʰa3.rɯ3.haːt1", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "นฤมิต": {"default": "นะรึมิด", "escalate": "นะ-รึ-มิด", "ipa": "na3.rɯ3.mit3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "พฤหัสบดี": {"default": "พะรึหัดสะบอดี", "escalate": "พะรึหัด-สะบอดี", "ipa": "pʰa3.rɯ3.hat1.sa1.bɔː0.diː0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "มโหฬาร": {"default": "มะโหลาน", "escalate": "มะ-โห-ลาน", "ipa": "ma3.hoː4.laːn0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "อุทาหรณ์": {"default": "อุทาหอน", "escalate": "อุ-ทา-หอน", "ipa": "ʔu1.tʰaː0.hɔːn4", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "ปาฏิหาริย์": {"default": "ปาติหาน", "escalate": "ปา-ติ-หาน", "ipa": "paː0.ti1.haːn4", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "ปรารถนา": {"default": "ปราดถะหนา", "escalate": "ปราด-ถะ-หนา", "ipa": "praːt1.tʰa1.naː4", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "เกษตรศาสตร์": {"default": "กะเสดตระสาด", "escalate": "กะเสด-ตระสาด", "ipa": "ka1.seːt1.tra1.saːt1", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "เกษตรกรรม": {"default": "กะเสดตระกำ", "escalate": "กะเสด-ตระกำ", "ipa": "ka1.seːt1.tra1.kam0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "ปรัชญา": {"default": "ปรัดยา", "escalate": "ปรัด-ยา", "ipa": "prat1.jaː0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "ทฤษฎี": {"default": "ทริดสะดี", "escalate": "ทริด-สะ-ดี", "ipa": "tʰrit3.sa1.diː0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "จักรพรรดิ": {"default": "จักกะพัด", "escalate": "จัก-กะ-พัด", "ipa": "tɕak1.ka1.pʰat3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สวรรคต": {"default": "สะหวันคด", "escalate": "สะหวัน-คด", "ipa": "sa1.wan4.kʰot3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "มรณภาพ": {"default": "มอระนะพาบ", "escalate": "มอระนะ-พาบ", "ipa": "mɔː0.ra3.na3.pʰaːp2", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สัจธรรม": {"default": "สัดจะทำ", "escalate": "สัด-จะ-ทำ", "ipa": "sat1.tɕa1.tʰam0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "อธิษฐาน": {"default": "อะทิดถาน", "escalate": "อะทิด-ถาน", "ipa": "ʔa1.tʰit3.tʰaːn4", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "อุบัติเหตุ": {"default": "อุบัดติเหด", "escalate": "อุบัด-ติเหด", "ipa": "ʔu1.bat1.ti1.heːt1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ประวัติศาสตร์": {"default": "ประหวัดติสาด", "escalate": "ประหวัด-ติสาด", "ipa": "pra1.wat1.ti1.saːt1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "วิทยาศาสตร์": {"default": "วิดทะยาสาด", "escalate": "วิดทะยา-สาด", "ipa": "wit3.tʰa3.jaː0.saːt1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "สัญลักษณ์": {"default": "สันยะลัก", "escalate": "สัน-ยะ-ลัก", "ipa": "san4.ja3.lak3", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "อัตลักษณ์": {"default": "อัดตะลัก", "escalate": "อัด-ตะ-ลัก", "ipa": "ʔat1.ta1.lak3", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "มหัศจรรย์": {"default": "มะหัดสะจัน", "escalate": "มะหัด-สะจัน", "ipa": "ma3.hat1.sa1.tɕan0", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "สาธารณสุข": {"default": "สาทาระนะสุก", "escalate": "สาทาระนะ-สุก", "ipa": "saː4.tʰaː0.ra3.na3.suk1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ทรัพยากร": {"default": "ซับพะยากอน", "escalate": "ซับพะยา-กอน", "ipa": "sap3.pʰa3.jaː0.kɔːn0", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "อุตุนิยมวิทยา": {"default": "อุตุนิยมวิดทะยา", "escalate": "อุตุนิยม-วิดทะยา", "ipa": "ʔu1.tu1.ni3.jom0.wit3.tʰa3.jaː0", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ธรณีวิทยา": {"default": "ทอระนีวิดทะยา", "escalate": "ทอระนี-วิดทะยา", "ipa": "tʰɔː0.ra3.niː0.wit3.tʰa3.jaː0", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ยุทธศาสตร์": {"default": "ยุดทะสาด", "escalate": "ยุด-ทะ-สาด", "ipa": "jut3.tʰa3.saːt1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ศตวรรษ": {"default": "สะตะวัด", "escalate": "สะ-ตะ-วัด", "ipa": "sa1.ta1.wat3", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ทศวรรษ": {"default": "ทดสะวัด", "escalate": "ทด-สะ-วัด", "ipa": "tʰot3.sa1.wat3", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "โกลาหล": {"default": "โกลาหน", "escalate": "โก-ลา-หน", "ipa": "koː0.laː0.hon4", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "อุปสรรค": {"default": "อุปปะสัก", "escalate": "อุป-ปะ-สัก", "ipa": "ʔup1.pa1.sak1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "วิกฤต": {"default": "วิกริด", "escalate": "วิ-กริด", "ipa": "wi3.krit1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "วิกฤติ": {"default": "วิกริดติ", "escalate": "วิกริด-ติ", "ipa": "wi3.krit1.ti1", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "สรรเสริญ": {"default": "สันเสิน", "escalate": "สัน-เสิน", "ipa": "san4.səːn4", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ฉะเชิงเทรา": {"default": "ฉะเชิงเซา", "escalate": "ฉะเชิง-เซา", "ipa": "tɕʰa1.tɕʰəːŋ0.saw0", "type": "proper_noun", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "พุทรา": {"default": "พุดซา", "escalate": "พุด-ซา", "ipa": "pʰut3.saː0", "type": "irregular_cluster", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "นนทรี": {"default": "นนซี", "escalate": "นน-ซี", "ipa": "non0.siː0", "type": "irregular_cluster", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "อินทรีย์": {"default": "อินซี", "escalate": "อิน-ซี", "ipa": "ʔin0.siː0", "type": "irregular_cluster", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "ฉกรรจ์": {"default": "ฉะกัน", "escalate": "ฉะ-กัน", "ipa": "tɕʰa1.kan0", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "คุณวุฒิ": {"default": "คุนนะวุด", "escalate": "คุนนะ-วุด", "ipa": "kʰun0.na3.wut3", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "วุฒิบัตร": {"default": "วุดทิบัด", "escalate": "วุด-ทิ-บัด", "ipa": "wut3.tʰi3.bat1", "type": "pali_sanskrit", "apply_on_take1": true, "verified_count": 0, "status": "proposed"},
+    "สหกรณ์": {"default": "สะหะกอน", "escalate": "สะหะ-กอน", "ipa": "sa1.ha1.kɔːn0", "type": "pali_sanskrit", "apply_on_take1": false, "verified_count": 0, "status": "proposed"},
+    "สนามราชมังคลาฯ": {"default": "สนามราชมังคลากีฬาสถาน", "escalate": "สนามราดชะมังคลากีฬาสะถาน", "ipa": "sa1.naːm4.raːt2.tɕʰa3.maŋ0.kʰlaː0.kiː0.laː0.sa1.tʰaːn4", "type": "abbrev", "apply_on_take1": true, "verified_count": 1, "status": "locked"},
+    "ราชมังคลาฯ": {"default": "ราชมังคลากีฬาสถาน", "escalate": "ราดชะมังคลากีฬาสะถาน", "ipa": "raːt2.tɕʰa3.maŋ0.kʰlaː0.kiː0.laː0.sa1.tʰaːn4", "type": "abbrev", "apply_on_take1": true, "verified_count": 1, "status": "locked"},
+    "ฝั่งธนฯ": {"default": "ฝั่งธนบุรี", "escalate": "ฝั่งทนบุรี", "ipa": "faŋ1.tʰon0.bu1.riː0", "type": "abbrev", "apply_on_take1": true, "verified_count": 1, "status": "locked"},
+    "รพ.สต.": {"default": "โรงพยาบาลส่งเสริมสุขภาพตำบล", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "รพ.": {"default": "โรงพยาบาล", "type": "abbrev", "apply_on_take1": true, "verified_count": 1, "status": "locked"},
+    "ร.ร.": {"default": "โรงเรียน", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ตร.": {"default": "ตำรวจ", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ผอ.": {"default": "ผู้อำนวยการ", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กทม.": {"default": "กรุงเทพมหานคร", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "พ.ศ.": {"default": "พุทธศักราช", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ค.ศ.": {"default": "คริสต์ศักราช", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ปภ.": {"default": "กรมป้องกันและบรรเทาสาธารณภัย", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กฟผ.": {"default": "การไฟฟ้าฝ่ายผลิต", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กฟน.": {"default": "การไฟฟ้านครหลวง", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กปน.": {"default": "การประปานครหลวง", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "สธ.": {"default": "กระทรวงสาธารณสุข", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ฯพณฯ": {"default": "พะนะท่าน", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ฯลฯ": {"default": "และอื่นๆ", "type": "abbrev", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กม./ชม.": {"default": "กิโลเมตรต่อชั่วโมง", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ตร.กม.": {"default": "ตารางกิโลเมตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ตร.ม.": {"default": "ตารางเมตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ลบ.ม.": {"default": "ลูกบาศก์เมตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กก.": {"default": "กิโลกรัม", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "กม.": {"default": "กิโลเมตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ชม.": {"default": "ชั่วโมง", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ซม.": {"default": "เซนติเมตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "มม.": {"default": "มิลลิเมตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "มล.": {"default": "มิลลิลิตร", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "°C": {"default": "องศาเซลเซียส", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "℃": {"default": "องศาเซลเซียส", "type": "unit", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "GPS": {"default": "จีพีเอส", "escalate": "จี-พี-เอส", "ipa": "tɕiː0.pʰiː0.ʔeːt1", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "SOS": {"default": "เอสโอเอส", "escalate": "เอส-โอ-เอส", "ipa": "ʔeːt1.ʔoː0.ʔeːt1", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "Wi-Fi": {"default": "ไวไฟ", "escalate": "ไว-ไฟ", "ipa": "waj0.faj0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "WIFI": {"default": "ไวไฟ", "escalate": "ไว-ไฟ", "ipa": "waj0.faj0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "WiFi": {"default": "ไวไฟ", "escalate": "ไว-ไฟ", "ipa": "waj0.faj0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "CPR": {"default": "ซีพีอาร์", "escalate": "ซี-พี-อา", "ipa": "siː0.pʰiː0.ʔaː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "AED": {"default": "เออีดี", "escalate": "เอ-อี-ดี", "ipa": "ʔeː0.ʔiː0.diː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "AI": {"default": "เอไอ", "escalate": "เอ-ไอ", "ipa": "ʔeː0.ʔaj0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ICU": {"default": "ไอซียู", "escalate": "ไอ-ซี-ยู", "ipa": "ʔaj0.siː0.juː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "CCTV": {"default": "ซีซีทีวี", "escalate": "ซีซี-ทีวี", "ipa": "siː0.siː0.tʰiː0.wiː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "SMS": {"default": "เอสเอ็มเอส", "escalate": "เอส-เอ็ม-เอส", "ipa": "ʔeːt1.ʔem0.ʔeːt1", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "QR": {"default": "คิวอาร์", "escalate": "คิว-อา", "ipa": "kʰiw0.ʔaː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "USB": {"default": "ยูเอสบี", "escalate": "ยู-เอส-บี", "ipa": "juː0.ʔeːt1.biː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "LED": {"default": "แอลอีดี", "escalate": "แอล-อี-ดี", "ipa": "ʔɛːw0.ʔiː0.diː0", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "PM2.5": {"default": "พีเอ็มสองจุดห้า", "escalate": "พีเอ็ม-สองจุดห้า", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "DNA": {"default": "ดีเอ็นเอ", "escalate": "ดี-เอ็น-เอ", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "PDF": {"default": "พีดีเอฟ", "escalate": "พี-ดี-เอฟ", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "VIP": {"default": "วีไอพี", "escalate": "วี-ไอ-พี", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "ATM": {"default": "เอทีเอ็ม", "escalate": "เอ-ที-เอ็ม", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "BTS": {"default": "บีทีเอส", "escalate": "บี-ที-เอส", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "MRT": {"default": "เอ็มอาร์ที", "escalate": "เอ็ม-อา-ที", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "SIM": {"default": "ซิม", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "5G": {"default": "ไฟว์จี", "escalate": "ห้าจี", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "4G": {"default": "โฟร์จี", "escalate": "สี่จี", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "UV": {"default": "ยูวี", "escalate": "ยู-วี", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "FM": {"default": "เอฟเอ็ม", "escalate": "เอฟ-เอ็ม", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "AM": {"default": "เอเอ็ม", "escalate": "เอ-เอ็ม", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "LINE": {"default": "ไลน์", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "CPU": {"default": "ซีพียู", "escalate": "ซี-พี-ยู", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "GPU": {"default": "จีพียู", "escalate": "จี-พี-ยู", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "TV": {"default": "ทีวี", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"},
+    "pH": {"default": "พีเอช", "escalate": "พี-เอช", "type": "loanword", "apply_on_take1": true, "verified_count": 0, "status": "locked"}
+  },
+  "homographs": {
+    "เพลา": {
+      "exclude_regex": "(สำเพลา)",
+      "window": 8,
+      "senses": [
+        {"sense": "axle_or_abate", "cue_regex": "(ล้อ|รถ|เกวียน|หัก|ขับ|เหล็ก|แกน|เครื่อง|เฟือง|ซ่อม|ท้าย|หน้า|ลด|ลง|เบา|คลาย|มือ|แรง|พระ)", "replace": "เพลา", "escalate": "เพลา", "ipa": "pʰlaw0"},
+        {"sense": "time", "cue_regex": "(ยาม|ถึง|ใกล้|เช้า|เย็น|ค่ำ|สาย|ดึก|นี้|นั้น|ราตรี|อรุณ|เที่ยง|พลบ)", "replace": "เพ-ลา", "escalate": "เพ-ลา", "ipa": "pʰeː0.laː0"}
+      ],
+      "default_sense": "axle_or_abate"
+    },
+    "ตากลม": {
+      "window": 28,
+      "senses": [
+        {"sense": "round_eyes", "cue_regex": "(โต|แป๋ว|เด็ก|แมว|หมา|นก|หน้า|จ้อง|เบิก|ใส|ดำ|หวาน|มอง|คู่|สวย|ตุ๊กตา)", "replace": "ตา-กลม", "escalate": "ตา-กลม", "ipa": "taː0.klom0"},
+        {"sense": "catch_wind", "cue_regex": "(เย็น|ทะเล|ระเบียง|ดาดฟ้า|นั่ง|ยืน|เล่น|เดิน|ชายหาด|ริม|พัด|หนาว|ฝน|ผ้า|ข้างนอก)", "replace": "ตาก-ลม", "escalate": "ตาก-ลม", "ipa": "taːk1.lom0"}
+      ],
+      "default_sense": "catch_wind"
+    },
+    "สมาธิ": {
+      "window": 28,
+      "senses": [
+        {"sense": "royal_deep_posture", "cue_regex": "(ขัด|นั่งขัด|พับเพียบ|พระพุทธรูป|ปาง)", "replace": "สะหมาด", "escalate": "สะ-หมาด", "ipa": "sa1.maːt1"},
+        {"sense": "concentration_meditation", "cue_regex": "(ตั้ง|มี|เสีย|หลุด|ทำ|ฝึก|รวม|จิต|นิ่ง|สั้น|อ่าน|เรียน|จดจ่อ|หายใจ)", "replace": "สะมาทิ", "escalate": "สะ-มา-ทิ", "ipa": "sa1.maː0.tʰi3"}
+      ],
+      "default_sense": "concentration_meditation"
+    },
+    "ปักเป้า": {
+      "window": 28,
+      "senses": [
+        {"sense": "pufferfish", "cue_regex": "(ปลา|พิษ|ทะเล|น้ำจืด|พอง|กิน|ไข่|หนาม|ว่าย|จับ|อวน|เนื้อ)", "replace": "ปักกะเป้า", "escalate": "ปัก-กะ-เป้า", "ipa": "pak1.ka1.paw2"},
+        {"sense": "thai_kite", "cue_regex": "(ว่าว|จุฬา|สายป่าน|ลม|สนามหลวง|ลอย|ฟ้า|ชัก|หาง|คว้า)", "replace": "ปัก-เป้า", "escalate": "ปัก-เป้า", "ipa": "pak1.paw2"}
+      ],
+      "default_sense": "thai_kite"
+    },
+    "กรี": {
+      "exclude_regex": "(กรีด|กรี๊ด|กรีฑา|กรีก|กรีน|จักรี|ดีกรี|สังกรี)",
+      "window": 28,
+      "senses": [
+        {"sense": "elephant", "cue_regex": "(ช้าง|งา|คช|ป่า|โขลง|ควาญ|ไพร|งวง|ทรง)", "replace": "กะรี", "escalate": "กะ-รี", "ipa": "ka1.riː0"},
+        {"sense": "shrimp_rostrum", "cue_regex": "(กุ้ง|หัว|แหลม|ตำ|แทง|ปอก|แกะ|มือ)", "replace": "กรี", "escalate": "กรี", "ipa": "kriː0"}
+      ],
+      "default_sense": "shrimp_rostrum"
+    },
+    "เสมา": {
+      "window": 28,
+      "senses": [
+        {"sense": "grass_meadow", "cue_regex": "(หญ้า|ทุ่ง|เขียว|กอ|ป่า|ขึ้น|งอก|รก)", "replace": "สะเหมา", "escalate": "สะ-เหมา", "ipa": "sa1.maw4"},
+        {"sense": "temple_boundary", "cue_regex": "(ใบ|วัด|โบสถ์|อุโบสถ|กำแพง|หิน|เหรียญ|ธรรมจักร|กระทรวง|ปัก|หลัก)", "replace": "เส-มา", "escalate": "เส-มา", "ipa": "seː4.maː0"}
+      ],
+      "default_sense": "temple_boundary"
+    },
+    "พลี": {
+      "exclude_regex": "(พลิก|พลิ้ว)",
+      "window": 26,
+      "senses": [
+        {"sense": "sacrifice_offering", "cue_regex": "(ชีพ|กาย|กรรม|บวงสรวง|สังเวย|เซ่น|ถวาย|บูชา|ยอม|เพื่อ|ชาติ|บัตร)", "replace": "พะลี", "escalate": "พะ-ลี", "ipa": "pʰa3.liː0"}
+      ],
+      "default_sense": "sacrifice_offering"
+    },
+    "ปรัก": {
+      "exclude_regex": "(ปรักปรำ)",
+      "window": 28,
+      "senses": [
+        {"sense": "silver_money", "cue_regex": "(เงิน|ทอง|เหรียญ|ทรัพย์|เบี้ย|โลหะ|ขาว|คลัง)", "replace": "ปะรัก", "escalate": "ปะ-รัก", "ipa": "pa1.rak3"},
+        {"sense": "ruins_broken", "cue_regex": "(หักพัง|ซาก|โบราณ|กำแพง|พัง|ทลาย|ตึก|อาคาร|หิน|เศษ|กอง)", "replace": "ปะหรัก", "escalate": "ปะ-หรัก", "ipa": "pa1.rak1"}
+      ],
+      "default_sense": "ruins_broken"
+    },
+    "สระ": {
+      "exclude_regex": "(อิสระ|สระบุรี|สระแก้ว|สระเกศ|สระสร้อย)",
+      "window": 26,
+      "senses": [
+        {"sense": "vowel", "cue_regex": "(อักษร|พยัญชนะ|วรรณยุกต์|สะกด|อ่าน|เขียน|เสียง|สั้น|ยาว|อะ|อา|อิ|อี|อุ|อู|เอ|แอ|โอ|ไทย|ภาษา)", "replace": "สะหระ", "escalate": "สะ-หระ", "ipa": "sa1.ra1"},
+        {"sense": "pond_or_wash", "cue_regex": "(น้ำ|ว่าย|บัว|ผม|แชมพู|ขอบ|ลง|โดด|ลึก|ปลา|ขุด|หลังบ้าน)", "replace": "สะ", "escalate": "สะ", "ipa": "sa1"}
+      ],
+      "default_sense": "pond_or_wash",
+      "apply_default_on_take1": false
+    },
+    "แหน": {
+      "exclude_regex": "(แหนม|แหนบ|แหนง|ตำแหน่ง)",
+      "window": 26,
+      "senses": [
+        {"sense": "guard_cherish", "cue_regex": "(หวง|ห่วง|รัก|เฝ้า|คุ้ม|ครอง|ห้อมล้อม|แห่|รักษา)", "replace": "แหน", "escalate": "แห-น", "ipa": "hɛːn4"},
+        {"sense": "duckweed", "cue_regex": "(จอก|บึง|สระ|คลอง|น้ำ|ลอย|เป็ด|แดง|เขียว|ผิวน้ำ|พืช)", "replace": "แหน", "escalate": "แน", "ipa": "nɛː4", "note": "Keep raw แหน on Take 1 to avoid corrupting initial nasal tone"}
+      ],
+      "default_sense": "guard_cherish",
+      "apply_default_on_take1": false
+    },
+    "ขมา": {
+      "window": 26,
+      "senses": [
+        {"sense": "apology_pardon", "cue_regex": "(ขอ|กราบ|ลา|โทษ|อภัย|ผู้ใหญ่|ศพ|พระ|แม่น้ำ|คงคา)", "replace": "ขะหมา", "escalate": "ขะ-หมา", "ipa": "kʰa1.maː4"}
+      ],
+      "default_sense": "apology_pardon"
+    },
+    "ครุ": {
+      "exclude_regex": "(ครุฑ|ครุย|ครุ่น)",
+      "window": 28,
+      "senses": [
+        {"sense": "water_basket", "cue_regex": "(ตัก|น้ำ|สาน|ไม้ไผ่|ชัน|หิ้ว|บ่อ|ถัง)", "replace": "ครุ", "escalate": "ครุ", "ipa": "kʰru3"},
+        {"sense": "teacher_heavy_syllable", "cue_regex": "(ศาสตร์|สภา|ภัณฑ์|กรรม|ลหุ|ฉันท์|คำ|พยางค์|ครู|หนัก|ศึกษา)", "replace": "คะรุ", "escalate": "คะ-รุ", "ipa": "kʰa3.ru3"}
+      ],
+      "default_sense": "teacher_heavy_syllable"
+    },
+    "เสลา": {
+      "window": 28,
+      "senses": [
+        {"sense": "mountain_or_tree", "cue_regex": "(ต้น|ดอก|ม่วง|ภูเขา|ผา|หิน|ยอด|เขา|ไม้|ป่า)", "replace": "เส-ลา", "escalate": "เส-ลา", "ipa": "seː4.laː0"},
+        {"sense": "graceful_carved", "cue_regex": "(สลัก|งาม|เรียว|แขน|ร่าง|เกลา|สวย|เกลี้ยง|กลมกลึง)", "replace": "สะเหลา", "escalate": "สะ-เหลา", "ipa": "sa1.law4"}
+      ],
+      "default_sense": "graceful_carved"
+    },
+    "พยาธิ": {
+      "window": 28,
+      "senses": [
+        {"sense": "pathology_disease", "cue_regex": "(วิทยา|สภาพ|แพทย์|โรค|ตรวจชิ้นเนื้อ|กำเนิด|ความเจ็บ|ชรา|มรณะ|ทุกข์)", "replace": "พะยาทิ", "escalate": "พะยา-ทิ", "ipa": "pʰa3.jaː0.tʰi3"},
+        {"sense": "parasite_worm", "cue_regex": "(ตัว|ถ่าย|ยา|ดิบ|เนื้อ|ลำไส้|ท้อง|ไข่|ปากขอ|ไส้เดือน|ตืด|ใบไม้|กิน)", "replace": "พะยาด", "escalate": "พะ-ยาด", "ipa": "pʰa3.jaːt2"}
+      ],
+      "default_sense": "parasite_worm"
+    },
+    "กากบาท": {
+      "window": 28,
+      "senses": [
+        {"sense": "cross_mark", "cue_regex": "(เครื่องหมาย|ขีด|เขียน|กา|ช่อง|เลือกตั้ง|ทับ|บัตร|สีแดง|ทำ)", "replace": "กากะบาด", "escalate": "กา-กะ-บาด", "ipa": "kaː0.ka1.baːt1"}
+      ],
+      "default_sense": "cross_mark"
+    },
+    "แขม": {
+      "exclude_regex": "(แขม่ว|แขมร์)",
+      "window": 26,
+      "senses": [
+        {"sense": "reed_grass", "cue_regex": "(ต้น|หญ้า|ป่า|กอ|อ้อ|พง|ริม|หนอง|ดอก|ใบ)", "replace": "แขม", "escalate": "แขม", "ipa": "kʰɛːm4"},
+        {"sense": "khmer_archaic", "cue_regex": "(เมือง|ขอม|โบราณ|ภาษา|จารึก)", "replace": "ขะแหม", "escalate": "ขะ-แหม", "ipa": "kʰa1.mɛː4"}
+      ],
+      "default_sense": "reed_grass",
+      "apply_default_on_take1": false
+    },
+    "แสม": {
+      "window": 26,
+      "senses": [
+        {"sense": "mangrove_or_place", "cue_regex": "(ต้น|ป่า|ชายเลน|โกงกาง|ดำ|ขาว|ทะเล|สาร|แสมดำ|เกาะ|ปู|คลอง|ราก)", "replace": "สะแหม", "escalate": "สะ-แหม", "ipa": "sa1.mɛː4"}
+      ],
+      "default_sense": "mangrove_or_place"
+    },
+    "ผลิต": {
+      "window": 24,
+      "senses": [
+        {"sense": "produce_manufacture", "cue_regex": "(โรงงาน|สินค้า|ไฟฟ้า|อาหาร|ผล|ภัณฑ์|ผู้|การ|เครื่อง|ได้|ออก|น้ำ|ยา)", "replace": "ผลิต", "escalate": "ผะหลิด", "ipa": "pʰa1.lit1"}
+      ],
+      "default_sense": "produce_manufacture",
+      "apply_default_on_take1": false
+    },
+    "ปัก": {
+      "exclude_regex": "(ปักเป้า|ปักษา|ปักข์|ปักษ์|ปักกิ่ง|ปักธงชัย)",
+      "window": 24,
+      "senses": [
+        {"sense": "stake_embroider", "cue_regex": "(ธง|หมุด|ผ้า|ลาย|หลัก|เสา|ดิน|เข็ม|ลง|คา|ใจ|ชื่อ)", "replace": "ปัก", "escalate": "ปัก", "ipa": "pak1"}
+      ],
+      "default_sense": "stake_embroider",
+      "apply_default_on_take1": false
+    },
+    "เพชร": {
+      "exclude_regex": "(เพชฌฆาต|กำแพงเพชร)",
+      "window": 18,
+      "senses": [
+        {"sense": "compound_phetcha", "cue_regex": "^เพชร(บุรี|บูรณ์|เกษม|รัตน์|ตัด|ฆาต|น้ำ|พระ|พญา)", "match_self_forward": true, "replace": "เพ็ดชะ", "escalate": "เพ็ด-ชะ", "ipa": "pʰet3.tɕʰa3"},
+        {"sense": "diamond", "cue_regex": "(แหวน|พลอย|ทอง|เม็ด|แวว|ประกาย|เครื่อง|สร้อย|ตัด|แท้|เจียระไน)", "replace": "เพชร", "escalate": "เพ็ด", "ipa": "pʰet3"}
+      ],
+      "default_sense": "diamond",
+      "apply_default_on_take1": false
+    },
+    "สกล": {
+      "window": 24,
+      "senses": [
+        {"sense": "universal_or_province", "cue_regex": "(นคร|โลก|กาย|จักรวาล|ทั้ง|ทั่ว|จังหวัด|ไตร)", "replace": "สะกน", "escalate": "สะ-กน", "ipa": "sa1.kon0"}
+      ],
+      "default_sense": "universal_or_province",
+      "apply_default_on_take1": false
+    },
+    "เขมา": {
+      "window": 26,
+      "senses": [
+        {"sense": "soot_black", "cue_regex": "(ควัน|ดำ|ไฟ|เขม่า|เกาะ|หม้อ)", "replace": "ขะเหมา", "escalate": "ขะ-เหมา", "ipa": "kʰa1.maw4"},
+        {"sense": "peaceful_name", "cue_regex": "(วัด|ภิกษุณี|พระ|ชื่อ|เกษม|นาง|ถนน|พิรต)", "replace": "เข-มา", "escalate": "เข-มา", "ipa": "kʰeː4.maː0"}
+      ],
+      "default_sense": "peaceful_name"
+    },
+    "วน": {
+      "exclude_regex": "(ควร|ชวน|ทวน|นวล|มวล|รวน|ลวน|สวน|หวน|อวน|กวน|ขวน|จวน|ดวน|ปวน|ผวน|พวน|ยวน|กังวล|กระวน|เวียน|นวนิยาย|จำนวน|คำนวณ|สำนวน|ขบวน|ทบทวน|รบกวน|สมควร|เชิญชวน)",
+      "window": 18,
+      "senses": [
+        {"sense": "forest_compound", "cue_regex": "^วน(อุทยาน|ศาสตร์|เกษตร|วัฒน|กรรม|เวศ)", "match_self_forward": true, "replace": "วะนะ", "escalate": "วะ-นะ", "ipa": "wa3.na3"},
+        {"sense": "spin_loop", "cue_regex": "(ไป|มา|ซ้ำ|น้ำ|ลม|รอบ|กลับ|รถ|เดิน|หา|อยู่|หลง|เวียน)", "replace": "วน", "escalate": "วน", "ipa": "won0"}
+      ],
+      "default_sense": "spin_loop",
+      "apply_default_on_take1": false
+    },
+    "ชล": {
+      "exclude_regex": "(ชลอ|ชะลอ|ชลบุรี)",
+      "window": 18,
+      "senses": [
+        {"sense": "water_compound_chonla", "cue_regex": "^ชล(ประทาน|มารค|ศาสตร์|ธี|นัยน์|เนตร|ธาร|วิถี|สิทธิ์)", "match_self_forward": true, "replace": "ชนละ", "escalate": "ชน-ละ", "ipa": "tɕʰon0.la3"}
+      ],
+      "default_sense": "water_compound_chonla",
+      "apply_default_on_take1": false
+    },
+    "พล": {
+      "exclude_regex": "(พลอย|พลัง|พลาด|พลัด|พลิก|พลิ|พลี|พลุ|พลู|พลุ่ง|พล่าน|พล่าม|พลิก|พลาง|พลัน|พลับ|พลั่ว|พลิ้ว|พลบ|พละ|ผล|โกพล|อิทธิพล|เหตุผล|สากล|มงคล)",
+      "window": 18,
+      "senses": [
+        {"sense": "physical_compound", "cue_regex": "^พล(ศึกษา|กำลัง|านามัย|านุภาพ)", "match_self_forward": true, "replace": "พะละ", "escalate": "พะ-ละ", "ipa": "pʰa3.la3"},
+        {"sense": "civil_compound", "cue_regex": "^พล(เมือง|เรือน|พรรค)", "match_self_forward": true, "replace": "พนละ", "escalate": "พน-ละ", "ipa": "pʰon0.la3"}
+      ],
+      "default_sense": "civil_compound",
+      "apply_default_on_take1": false
+    },
+    "พรหม": {
+      "window": 18,
+      "senses": [
+        {"sense": "brahma_compound", "cue_regex": "^พรหม(ลิขิต|วิหาร|จรรย์|ชาติ|โลก|บุตร|ทัต)", "match_self_forward": true, "replace": "พรมมะ", "escalate": "พรม-มะ", "ipa": "pʰrom0.ma3"},
+        {"sense": "brahma_short", "cue_regex": "(แดน|พระ|ท้าว|สี่หน้า|หน้า|ศาล)", "replace": "พรหม", "escalate": "พรม", "ipa": "pʰrom0"}
+      ],
+      "default_sense": "brahma_short",
+      "apply_default_on_take1": false
+    },
+    "กาล": {
+      "exclude_regex": "(เทศกาล|ฤดูกาล|เหตุการณ์|โอกาส|บริการ|ต้องการ|รายการ|ทางการ|กิจการ|อาการ)",
+      "window": 18,
+      "senses": [
+        {"sense": "compound_kala", "cue_regex": "^กาล(เทศะ|กิณี|สมัย|พฤกษ์|จักร|ครั้ง)", "match_self_forward": true, "replace": "กาละ", "escalate": "กา-ละ", "ipa": "kaː0.la3"},
+        {"sense": "time_short", "cue_regex": "(เวลา|ก่อน|นาน|ผ่าน|สิ้น|อดีต|อนาคต|ปัจจุบัน)", "replace": "กาล", "escalate": "กาน", "ipa": "kaːn0"}
+      ],
+      "default_sense": "time_short",
+      "apply_default_on_take1": false
+    },
+    "มูล": {
+      "exclude_regex": "(ข้อมูล|ประมูล|สมบูรณ์|อนุมูล|นฤมล)",
+      "window": 18,
+      "senses": [
+        {"sense": "compound_munla", "cue_regex": "^มูล(ค่า|นิธิ|เหตุ|ฐาน|ฝอย|คดี|เชื้อ|นาย)", "match_self_forward": true, "replace": "มูนละ", "escalate": "มูน-ละ", "ipa": "muːn0.la3"}
+      ],
+      "default_sense": "compound_munla",
+      "apply_default_on_take1": false
+    },
+    "ธน": {
+      "exclude_regex": "(ฝั่งธน|ธนบุรี|ธนาคาร|ธนู|ธนา)",
+      "window": 18,
+      "senses": [
+        {"sense": "compound_thana", "cue_regex": "^ธน(บัตร|สาร|สิน|กิจ|ภูมิ|วรรณ|รักษ์)", "match_self_forward": true, "replace": "ทะนะ", "escalate": "ทะ-นะ", "ipa": "tʰa3.na3"}
+      ],
+      "default_sense": "compound_thana",
+      "apply_default_on_take1": false
+    },
+    "คุณ": {
+      "exclude_regex": "(ขอบคุณ|บุญคุณ|พระคุณ|คุณพ่อ|คุณแม่|คุณป้า|คุณลุง|คุณหมอ|คุณครู|คุณยาย|คุณตา|สรรพคุณ)",
+      "window": 18,
+      "senses": [
+        {"sense": "compound_khunna", "cue_regex": "^คุณ(สมบัติ|ภาพ|ธรรม|ค่า|ประโยชน์|ลักษณะ|วุฒิ|งาม|ูปการ|ศัพท์)", "match_self_forward": true, "replace": "คุนนะ", "escalate": "คุน-นะ", "ipa": "kʰun0.na3"}
+      ],
+      "default_sense": "compound_khunna",
+      "apply_default_on_take1": false
+    }
+  },
+  "candidate_staging": []
+}

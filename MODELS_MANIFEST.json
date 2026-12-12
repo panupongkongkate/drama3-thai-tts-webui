@@ -1,0 +1,45 @@
+{
+  "schema": "drama3_thai_anygpu_v4_standalone_manifest",
+  "upstream_model": "fishaudio/drama-3",
+  "model_license": "Fish Audio Community License v1.0 (FACL-1.0)",
+  "code_and_patches_license": "Apache-2.0",
+  "release_repo": "SanookAi/drama-3-thai-anygpu",
+  "family_repo": "SanookAi/drama-3-thai",
+  "calibration_corpus": "600 clips / 73.70 min / 398 base speakers (Tier-A Open + FACL v1.0 §IV(b) self-synth, ZERO ElevenLabs)",
+  "weights_streamed_at_upload": true,
+  "total_weights_bytes": 3277342656,
+  "total_weights_gib": 3.052,
+  "runtime": {
+    "version": "v4-anygpu",
+    "path_in_repo": "runtime/audio-v0.9.7-v4-anygpu-win-x64-sm61-sm89ptx.zip",
+    "bytes": 81524776,
+    "mib": 77.75,
+    "sha256": "13223e24cb40d146e207f4a1691d06fcd6d5c0bc8a86b3a6f24782fc4f3a78d4",
+    "cuda_architectures": "sm_61;sm_75;sm_86;compute_89",
+    "fatbin_entries": 576,
+    "patches": ["0001", "0002", "0003", "0004", "0005", "0006", "0007"],
+    "notes": "Multi-arch Windows CUDA build (GTX 1050 Ti sm_61 through RTX 50-series; 9 portable CPU variants; excludes NVIDIA CUDA redist DLLs)"
+  },
+  "models": [
+    {
+      "tier": "Any GPU",
+      "display_name": "Drama-3 Thai Any GPU",
+      "filename": "drama3-thai-anygpu-4gb.gguf",
+      "source_filename": "L4c-AnyGPU_s300_k6.gguf",
+      "sha256": "39e1737ff88b94686d64cedb5acf3002c355a381f0c51b373c3fbd0ec9bede43",
+      "cli_aliases": ["anygpu", "any-gpu", "drama3-thai-anygpu", "lite", "4gb", "l4c", "c6b_v4_anygpu"],
+      "bytes": 3277342656,
+      "gib": 3.052,
+      "expert_quant": "mixed asymmetric (L0=160 q2_lf; 15L prot L1..11,36..39 iq2_xxs/q2_lf 0% 1-bit; 24L mid L12..35 iq1_s/iq2_xxs)",
+      "non_expert_quant": "Q4_K/IQ3_S + lossless vocab prune (20,672) + lossless res1024 Audio Tower slice (packed13312)",
+      "kept_experts": 1980,
+      "min_e_per_layer": 24,
+      "top_k": 6,
+      "refit_layers": "165/165 matrices (300 open clips, fp16 down_proj, 30 joint shared experts, L39 h_cos=0.99739)",
+      "requires_v4_runtime": true,
+      "zero_elevenlabs": true,
+      "recommended_vram_gb": "4+ (100% GPU-resident on GTX 1050 Ti 4 GB, peak 3,248 MiB = 3.172 GiB)",
+      "notes": "4GB-native standalone release: -86.7% vs unpruned 22.97 GiB, -50.0% vs Pro, 3.172 GiB peak VRAM (GPU-DAC ON), 0.413% 3-seed mean CER (best s42 0.237% = 3/1,340 vs ElevenLabs 0.530%), 0.439% B=1 4GB, 2.830% 10-hard single-shot, Gemini direct 9.36/10 (10.0/10 clarity 7/7), 2.95x RT B=1 / 4.39-4.60x RT B=4 on RTX 3070 Ti, 1.06-1.86x RT calibrated on GTX 1050 Ti."
+    }
+  ]
+}

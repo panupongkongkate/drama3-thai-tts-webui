@@ -1,0 +1,27 @@
+{
+  "schema_version": "v3_example_1",
+  "license": "CC0-1.0 (100% synthetic public-safe Thai demo beats)",
+  "beats": [
+    {
+      "id": "demo_01_intro",
+      "speaker": "narrator",
+      "mood": "explain_crisp",
+      "tags": ["[calmly, clear and steady]"],
+      "text": "สวัสดีครับ วันนี้อุณหภูมิ 28.5°C ลมสงบ เหมาะสำหรับการทดสอบระบบสังเคราะห์เสียงภาษาไทย"
+    },
+    {
+      "id": "demo_02_homographs",
+      "speaker": "narrator",
+      "mood": "neutral",
+      "tags": ["[steady, measured narration]"],
+      "text": "ถึงเพลาเย็น ฝนค่อยๆ เพลาลง เด็กน้อยตากลมโตชี้ว่าวปักเป้าบนฟ้า ก่อนแวะล้างมือริมสระน้ำแล้วซ่อมเพลาล้อรถ"
+    },
+    {
+      "id": "demo_03_dialogue",
+      "speakers": ["narrator", "speaker1"],
+      "mood": "suspense_low",
+      "tags": ["[cautiously]"],
+      "text": "<|speaker:0|> ได้ยินเสียงฝนเริ่มตกข้างนอกไหม\n<|speaker:1|> ได้ยินชัดเลย รีบเก็บของเข้าร่มกันเถอะ"
+    }
+  ]
+}

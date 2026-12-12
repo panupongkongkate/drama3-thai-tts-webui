@@ -1,0 +1,284 @@
+{
+  "schema_version": "2.0",
+  "suite_name": "drama3_thai_hard_traps_v2",
+  "created_date": "2026-12-07",
+  "license": "CC0-1.0 (100% original synthetic Thai text; safe for public Hugging Face benchmark redistribution)",
+  "provenance": "Freshly authored extreme Thai TTS/pronunciation stress suite. Contains zero copyrighted episode scripts, zero private channel transcripts, and zero ElevenLabs audio.",
+  "cer_per_protocol": {
+    "primary_asr": "canto_2.0 (Wispr Flow Bridge 127.0.0.1:8766)",
+    "language": "th",
+    "formatting": "raw",
+    "dictionary_hints": null,
+    "per_engine": "v2/thai_ipa_verifier.py (tone-preserving Central Thai 5-tone + vowel-length IPA; NEVER royin/RTGS)",
+    "eval_target": "Compare ASR raw transcript against canonical expanded Thai orthography (`canonical_eval_text`), NEVER phonetic respellings."
+  },
+  "cases": [
+    {
+      "id": "hard_01_homographs_a",
+      "index": 1,
+      "mode": "single_speaker",
+      "category": "homographs_dual_sense_a",
+      "mood_slot": "explain_crisp",
+      "speakers": ["narrator"],
+      "tags": ["[calmly, clear and steady]"],
+      "target_traps": [
+        "เพลา (เพ-ลา = time/abate)",
+        "เพลา (เพลา = axle)",
+        "ตากลม (ตา-กลม = round eyes)",
+        "ตากลม (ตาก-ลม = catch wind)",
+        "ปักเป้า (ปัก-เป้า = kite)",
+        "ปักเป้า (ปักกะเป้า = pufferfish)",
+        "สระ (สะหระ = vowel)",
+        "สระ (สะ = pond)"
+      ],
+      "text": "ถึงเพลาเย็น ฝนค่อยๆ เพลาลง เด็กน้อยตากลมโตชี้ว่าวปักเป้าบนฟ้า พลางอ่านพยัญชนะและสระเสียงสั้น ช่วงค่ำลุงออกไปนั่งตากลมเย็นฝั่งชายหาด พบอวนจับปลาปักเป้ามีพิษ แวะล้างมือริมสระน้ำ ก่อนซ่อมล้อรถเกวียนที่เพลาหักจนเสร็จ",
+      "drama3_prompt": "<|speaker:0|> [calmly, clear and steady] ถึงเพลาเย็น ฝนค่อยๆ เพลาลง เด็กน้อยตากลมโตชี้ว่าวปักเป้าบนฟ้า พลางอ่านพยัญชนะและสระเสียงสั้น ช่วงค่ำลุงออกไปนั่งตากลมเย็นฝั่งชายหาด พบอวนจับปลาปักเป้ามีพิษ แวะล้างมือริมสระน้ำ ก่อนซ่อมล้อรถเกวียนที่เพลาหักจนเสร็จ",
+      "expected_readings_ipa_notes": {
+        "เพลา_1": "pʰeː0.laː0 (time)",
+        "เพลา_2": "pʰeː0.laː0 (abate)",
+        "ตากลม_1": "taː0.klom0 (round eyes)",
+        "ปักเป้า_1": "pak1.paw2 (thai kite)",
+        "สระ_1": "sa1.ra1 (vowel)",
+        "ตากลม_2": "taːk1.lom0 (catch wind)",
+        "ปักเป้า_2": "pak1.ka1.paw2 (pufferfish)",
+        "สระ_2": "sa1 (pond)",
+        "เพลา_3": "pʰlaw0 (axle)"
+      }
+    },
+    {
+      "id": "hard_02_homographs_b",
+      "index": 2,
+      "mode": "single_speaker",
+      "category": "homographs_dual_sense_b",
+      "mood_slot": "neutral",
+      "speakers": ["narrator"],
+      "tags": ["[steady, measured narration]"],
+      "target_traps": [
+        "เสมา (สะเหมา = grass)",
+        "เสมา (เส-มา = temple boundary stone)",
+        "กรี (กะรี = elephant)",
+        "กรี (กรี = shrimp rostrum)",
+        "ปรัก (ปะหรัก = ruins)",
+        "ปรัก (ปะรัก = silver coin)",
+        "สมาธิ (สะมาทิ = meditation)",
+        "สมาธิ (สะหมาด = cross-legged posture)"
+      ],
+      "text": "กลางทุ่งหญ้าเสมาเขียวขจี โขลงช้างกรีเดินผ่านซากปรักหักพังโบราณ นักสำรวจตั้งสมาธิหายใจนิ่งแล้วหยิบเหรียญเงินปรักมาส่องดู ถัดไปมีใบเสมาหินรอบโบสถ์วัด ไหว้พระพุทธรูปปางขัดสมาธิ ก่อนแวะแกะกุ้งแล้วโดนกรีแหลมตำมือ",
+      "drama3_prompt": "<|speaker:0|> [steady, measured narration] กลางทุ่งหญ้าเสมาเขียวขจี โขลงช้างกรีเดินผ่านซากปรักหักพังโบราณ นักสำรวจตั้งสมาธิหายใจนิ่งแล้วหยิบเหรียญเงินปรักมาส่องดู ถัดไปมีใบเสมาหินรอบโบสถ์วัด ไหว้พระพุทธรูปปางขัดสมาธิ ก่อนแวะแกะกุ้งแล้วโดนกรีแหลมตำมือ",
+      "expected_readings_ipa_notes": {
+        "เสมา_1": "sa1.maw4 (grass)",
+        "กรี_1": "ka1.riː0 (elephant)",
+        "ปรัก_1": "pa1.rak1 (ruins)",
+        "สมาธิ_1": "sa1.maː0.tʰi3 (meditation)",
+        "ปรัก_2": "pa1.rak3 (silver money)",
+        "เสมา_2": "seː4.maː0 (temple stone)",
+        "สมาธิ_2": "sa1.maːt1 (posture)",
+        "กรี_2": "kriː0 (shrimp rostrum)"
+      }
+    },
+    {
+      "id": "hard_03_himmapan_pali_a",
+      "index": 3,
+      "mode": "single_speaker",
+      "category": "pali_sanskrit_himmapan_a",
+      "mood_slot": "explain_crisp",
+      "speakers": ["narrator"],
+      "tags": ["[calmly, clear and steady]"],
+      "target_traps": [
+        "พิพิธภัณฑ์",
+        "หิมพานต์",
+        "กษัตริยาธิราช",
+        "คชสีห์",
+        "เหรา",
+        "กินรี",
+        "วารีกุญชร"
+      ],
+      "text": "ในห้องจัดแสดงของพิพิธภัณฑ์แห่งชาติ นักโบราณคดีเล่าตำนานป่าหิมพานต์สมัยกษัตริยาธิราช ชี้ให้ชมรูปสลักคชสีห์ทรงพลัง เหราคาบแก้ว กินรีร่ายรำ และวารีกุญชรกลางภาพจิตรกรรมฝาผนังโบราณ",
+      "drama3_prompt": "<|speaker:0|> [calmly, clear and steady] ในห้องจัดแสดงของพิพิธภัณฑ์แห่งชาติ นักโบราณคดีเล่าตำนานป่าหิมพานต์สมัยกษัตริยาธิราช ชี้ให้ชมรูปสลักคชสีห์ทรงพลัง เหราคาบแก้ว กินรีร่ายรำ และวารีกุญชรกลางภาพจิตรกรรมฝาผนังโบราณ",
+      "expected_readings_ipa_notes": {
+        "พิพิธภัณฑ์": "pʰi3.pʰit3.tʰa3.pʰan0",
+        "หิมพานต์": "him4.ma3.pʰaːn0",
+        "กษัตริยาธิราช": "ka1.sat1.tri1.jaː0.tʰi3.raːt2",
+        "คชสีห์": "kʰot3.tɕʰa3.siː4",
+        "เหรา": "heː4.raː0",
+        "กินรี": "kin0.na3.riː0",
+        "วารีกุญชร": "waː0.riː0.kun0.tɕʰɔːn0"
+      }
+    },
+    {
+      "id": "hard_04_pali_sanskrit_b",
+      "index": 4,
+      "mode": "single_speaker",
+      "category": "pali_sanskrit_himmapan_b",
+      "mood_slot": "neutral",
+      "speakers": ["narrator"],
+      "tags": ["[thoughtfully]"],
+      "target_traps": [
+        "มัคคุเทศก์",
+        "มเหสี",
+        "เพชฌฆาต",
+        "ปาฏิหาริย์",
+        "คฤหาสน์",
+        "อเนกประสงค์",
+        "สมรรถนะ",
+        "ปรัชญา"
+      ],
+      "text": "มัคคุเทศก์เล่าเรื่องมเหสีผู้รอดพ้นคมดาบเพชฌฆาตอย่างปาฏิหาริย์หน้าคฤหาสน์โบราณ ก่อนพาคณะเดินเข้าหอประชุมอเนกประสงค์ เพื่อชมการทดสอบสมรรถนะระบบแสงสีสามมิติที่สะท้อนปรัชญาการอนุรักษ์",
+      "drama3_prompt": "<|speaker:0|> [thoughtfully] มัคคุเทศก์เล่าเรื่องมเหสีผู้รอดพ้นคมดาบเพชฌฆาตอย่างปาฏิหาริย์หน้าคฤหาสน์โบราณ ก่อนพาคณะเดินเข้าหอประชุมอเนกประสงค์ เพื่อชมการทดสอบสมรรถนะระบบแสงสีสามมิติที่สะท้อนปรัชญาการอนุรักษ์",
+      "expected_readings_ipa_notes": {
+        "มัคคุเทศก์": "mak3.kʰu3.tʰeːt2",
+        "มเหสี": "ma3.heː4.siː4",
+        "เพชฌฆาต": "pʰet3.tɕʰa3.kʰaːt2",
+        "ปาฏิหาริย์": "paː0.ti1.haːn4",
+        "คฤหาสน์": "kʰa3.rɯ3.haːt1",
+        "อเนกประสงค์": "ʔa1.neːk1.pra1.soŋ4",
+        "สมรรถนะ": "sa1.mat3.tʰa3.na3",
+        "ปรัชญา": "prat1.jaː0"
+      }
+    },
+    {
+      "id": "hard_05_tone_vowel_pairs",
+      "index": 5,
+      "mode": "single_speaker",
+      "category": "five_tone_and_vowel_length_minimal_pairs",
+      "mood_slot": "explain_crisp",
+      "speakers": ["narrator"],
+      "tags": ["[calmly, clear and steady]"],
+      "target_traps": [
+        "ลาน / หลาน / ล้าน",
+        "บาน / บ้าน",
+        "คา / ข่า / ค่า / ค้า / ขา",
+        "ใกล้ / ไกล",
+        "ข้าวปั้น / เข้าปั้น",
+        "คำราม"
+      ],
+      "text": "หลานชายวิ่งข้ามลานหน้าบ้านมองดอกไม้บานนับล้านดอก เขานำข้าวปั้นไปให้แม่ค้าที่กำลังเข้าปั้นดินเหนียว ใกล้ร้านขายข่าที่มีหญ้าคาขึ้นไกลออกไป จ่ายค่าขนมเสร็จพลันล้มขาแพลงเมื่อได้ยินเสียงสิงโตคำราม",
+      "drama3_prompt": "<|speaker:0|> [calmly, clear and steady] หลานชายวิ่งข้ามลานหน้าบ้านมองดอกไม้บานนับล้านดอก เขานำข้าวปั้นไปให้แม่ค้าที่กำลังเข้าปั้นดินเหนียว ใกล้ร้านขายข่าที่มีหญ้าคาขึ้นไกลออกไป จ่ายค่าขนมเสร็จพลันล้มขาแพลงเมื่อได้ยินเสียงสิงโตคำราม",
+      "expected_readings_ipa_notes": {
+        "ลาน_หลาน_ล้าน": "laːn0 / laːn4 / laːn3",
+        "บาน_บ้าน": "baːn0 / baːn2",
+        "คา_ข่า_ค่า_ค้า_ขา": "kʰaː0 / kʰaː1 / kʰaː2 / kʰaː3 / kʰaː4",
+        "ใกล้_ไกล": "klaj2 / klaj0",
+        "ข้าวปั้น_เข้าปั้น": "kʰaːw2.pan2 / kʰaw2.pan2",
+        "คำราม": "kʰam0.raːm0 (NOT kʰam4.raːm0)"
+      }
+    },
+    {
+      "id": "hard_06_numbers_baht_units",
+      "index": 6,
+      "mode": "single_speaker",
+      "category": "numbers_baht_dates_times_units_abbrev",
+      "mood_slot": "explain_crisp",
+      "speakers": ["narrator"],
+      "tags": ["[calmly, clear and steady]"],
+      "target_traps": [
+        "7/12/2569",
+        "08:45 น.",
+        "กทม.",
+        "36.5°C",
+        "45.5 กม./ชม.",
+        "82%",
+        "๒๕๐ กก.",
+        "฿1,425.50",
+        "รพ.",
+        "ฯลฯ",
+        "1669"
+      ],
+      "text": "วันที่ 7/12/2569 เวลา 08:45 น. ศูนย์พยากรณ์ กทม. วัดอุณหภูมิได้ 36.5°C ลมกระโชก 45.5 กม./ชม. ความชื้น 82% รถขนเสบียงหนัก ๒๕๐ กก. จ่ายค่าน้ำมัน ฿1,425.50 ส่งไป รพ. มีน้ำดื่ม ยาสามัญ ไฟฉาย ฯลฯ ฉุกเฉินโทร 1669",
+      "drama3_prompt": "<|speaker:0|> [calmly, clear and steady] วันที่ 7/12/2569 เวลา 08:45 น. ศูนย์พยากรณ์ กทม. วัดอุณหภูมิได้ 36.5°C ลมกระโชก 45.5 กม./ชม. ความชื้น 82% รถขนเสบียงหนัก ๒๕๐ กก. จ่ายค่าน้ำมัน ฿1,425.50 ส่งไป รพ. มีน้ำดื่ม ยาสามัญ ไฟฉาย ฯลฯ ฉุกเฉินโทร 1669"
+    },
+    {
+      "id": "hard_07_loanwords_acronyms",
+      "index": 7,
+      "mode": "single_speaker",
+      "category": "english_loanwords_and_acronyms",
+      "mood_slot": "explain_crisp",
+      "speakers": ["narrator"],
+      "tags": ["[tense, focused]"],
+      "target_traps": [
+        "Wi-Fi",
+        "4G",
+        "GPS",
+        "SOS",
+        "AI",
+        "PM2.5",
+        "LED",
+        "CPR"
+      ],
+      "text": "เมื่อสัญญาณ Wi-Fi และ 4G ขาดหาย หน่วยกู้ภัยรีบเปิด GPS แกะพิกัดข้อความ SOS กลางหุบเขา ใช้ระบบ AI ประเมินค่าฝุ่น PM2.5 ส่องไฟ LED หาผู้ประสบภัย แล้วเริ่มทำ CPR ทันทีจนชีพจรกลับมาเต้นเป็นปกติ",
+      "drama3_prompt": "<|speaker:0|> [tense, focused] เมื่อสัญญาณ Wi-Fi และ 4G ขาดหาย หน่วยกู้ภัยรีบเปิด GPS แกะพิกัดข้อความ SOS กลางหุบเขา ใช้ระบบ AI ประเมินค่าฝุ่น PM2.5 ส่องไฟ LED หาผู้ประสบภัย แล้วเริ่มทำ CPR ทันทีจนชีพจรกลับมาเต้นเป็นปกติ"
+    },
+    {
+      "id": "hard_08_action_climax",
+      "index": 8,
+      "mode": "single_speaker",
+      "category": "fast_urgent_action_climax",
+      "mood_slot": "action_fast",
+      "speakers": ["narrator"],
+      "tags": ["[excited, fast and thrilling]"],
+      "target_traps": [
+        "<fast><forceful>...</forceful></fast>",
+        "high speaking rate (>=12.5 ch/s target)",
+        "plosive articulation under speed"
+      ],
+      "text": "คลื่นยักษ์ซัดกระแทกแนวโขดหินดังสนั่น! กัปตันหมุนพังงาหักหลบสุดแรง ตะโกนสั่งลูกเรือดึงเชือกชูชีพขึ้นดาดฟ้าเดี๋ยวนี้ ก่อนที่กระแสน้ำวนจะกลืนเรือตรวจการณ์ทั้งลำหายลงไปในความมืด!",
+      "drama3_prompt": "<|speaker:0|> [excited, fast and thrilling] <fast><forceful>คลื่นยักษ์ซัดกระแทกแนวโขดหินดังสนั่น! กัปตันหมุนพังงาหักหลบสุดแรง ตะโกนสั่งลูกเรือดึงเชือกชูชีพขึ้นดาดฟ้าเดี๋ยวนี้ ก่อนที่กระแสน้ำวนจะกลืนเรือตรวจการณ์ทั้งลำหายลงไปในความมืด!</forceful></fast>"
+    },
+    {
+      "id": "hard_09_suspense_whisper",
+      "index": 9,
+      "mode": "single_speaker",
+      "category": "tense_suspense_whisper",
+      "mood_slot": "suspense_low",
+      "speakers": ["narrator"],
+      "tags": ["[whispering]", "[sighs]"],
+      "target_traps": [
+        "[whispering][sighs]",
+        "[pause]",
+        "<whisper>...</whisper>",
+        "low-energy breathy tone stability without dead-air glitch"
+      ],
+      "text": "ชู่ว… ได้ยินเสียงเคาะโลหะจากชั้นใต้ดินหอดูดาวไหม อย่าเพิ่งเปิดไฟฉายนะ แบตเตอรี่เหลือแค่ขีดเดียว ถ้าฝีเท้าข้างนอกหยุดอยู่หน้าประตูเหล็กบานนี้ เราต้องกลั้นหายใจให้นิ่งที่สุด",
+      "drama3_prompt": "<|speaker:0|> [whispering][sighs] ชู่ว… ได้ยินเสียงเคาะโลหะจากชั้นใต้ดินหอดูดาวไหม [pause] <whisper>อย่าเพิ่งเปิดไฟฉายนะ แบตเตอรี่เหลือแค่ขีดเดียว ถ้าฝีเท้าข้างนอกหยุดอยู่หน้าประตูเหล็กบานนี้ เราต้องกลั้นหายใจให้นิ่งที่สุด</whisper>"
+    },
+    {
+      "id": "hard_10_dialogue_two_speakers",
+      "index": 10,
+      "mode": "multi_speaker",
+      "category": "two_speaker_dramatic_dialogue",
+      "mood_slot": "urgent_peak",
+      "speakers": ["narrator", "pen"],
+      "tags": ["[tense, focused]", "[calmly, clear and steady]", "[sighs]"],
+      "target_traps": [
+        "<|speaker:0|> / <|speaker:1|> clean voice switching",
+        "rapid emotional contrast (urgent -> steady -> relieved)",
+        "non-verbal [sighs] point tag"
+      ],
+      "turns": [
+        {
+          "speaker_id": 0,
+          "speaker_token": "<|speaker:0|>",
+          "speaker": "narrator",
+          "tags": ["[urgent, breathless]"],
+          "text": "เข็มวัดแรงดันน้ำหน้าประตูเขื่อนพุ่งแตะขีดแดงแล้วครับครู เราเหลือเวลาระบายน้ำไม่ถึงสิบนาที!"
+        },
+        {
+          "speaker_id": 1,
+          "speaker_token": "<|speaker:1|>",
+          "speaker": "pen",
+          "tags": ["[calmly, clear and steady]"],
+          "text": "ตั้งสติไว้นที หมุนวาล์วสำรองฝั่งซ้ายให้สุดก่อน เดี๋ยวครูกดสัญญาณเตือนชาวบ้านริมคลองเอง"
+        },
+        {
+          "speaker_id": 0,
+          "speaker_token": "<|speaker:0|>",
+          "speaker": "narrator",
+          "tags": ["[sighs]", "[warmly, relieved]"],
+          "text": "เปิดออกแล้วครับ! ระดับน้ำเริ่มลดลงทันเวลาพอดี"
+        }
+      ],
+      "text": "เข็มวัดแรงดันน้ำหน้าประตูเขื่อนพุ่งแตะขีดแดงแล้วครับครู เราเหลือเวลาระบายน้ำไม่ถึงสิบนาที! ตั้งสติไว้นที หมุนวาล์วสำรองฝั่งซ้ายให้สุดก่อน เดี๋ยวครูกดสัญญาณเตือนชาวบ้านริมคลองเอง เปิดออกแล้วครับ! ระดับน้ำเริ่มลดลงทันเวลาพอดี",
+      "drama3_prompt": "<|speaker:0|> [urgent, breathless] เข็มวัดแรงดันน้ำหน้าประตูเขื่อนพุ่งแตะขีดแดงแล้วครับครู เราเหลือเวลาระบายน้ำไม่ถึงสิบนาที!\n<|speaker:1|> [calmly, clear and steady] ตั้งสติไว้นที หมุนวาล์วสำรองฝั่งซ้ายให้สุดก่อน เดี๋ยวครูกดสัญญาณเตือนชาวบ้านริมคลองเอง\n<|speaker:0|> [sighs] [warmly, relieved] เปิดออกแล้วครับ! ระดับน้ำเริ่มลดลงทันเวลาพอดี"
+    }
+  ]
+}

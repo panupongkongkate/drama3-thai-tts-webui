@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drama-3 Thai WebUI</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #181b24; --panel2: #1f2330; --border: #2a2f3f;
+    --text: #e8eaf0; --muted: #9aa1b5; --accent: #7c5cff; --accent2: #4f9cff;
+    --ok: #34d399; --err: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Segoe UI", Tahoma, sans-serif; min-height: 100vh; }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--border); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .dot.ok { background: var(--ok); }
+  .dot.err { background: var(--err); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 140px; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 1rem; font-family: inherit; resize: vertical; }
+  textarea:focus, select:focus, input:focus { outline: 1px solid var(--accent); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .row > div { flex: 1; min-width: 140px; }
+  select, input[type=number] { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.95rem; }
+  button { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button:hover { filter: brightness(1.1); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .result { margin-top: 16px; }
+  .result audio { width: 100%; margin-top: 8px; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .error { color: var(--err); margin-top: 8px; font-size: 0.9rem; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .voice-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .voice-row input { flex: 1; min-width: 120px; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .small-btn { padding: 8px 14px; font-size: 0.85rem; }
+  .history { margin-top: 8px; }
+  .history-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .history-item:last-child { border-bottom: none; }
+  .history-item audio { height: 32px; }
+  .tags { font-size: 0.75rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎙️ Drama-3 Thai WebUI</h1>
+  <div class="sub">
+    <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">กำลังตรวจสอบ...</span></span>
+  </div>
+
+  <div class="card">
+    <label for="text">ข้อความ (รองรับแท็กอารมณ์ เช่น [calmly], &lt;whisper&gt;...&lt;/whisper&gt;, &lt;|speaker:0|&gt;)</label>
+    <textarea id="text" placeholder="พิมพ์ข้อความภาษาไทยที่นี่...">สวัสดีครับ ยินดีต้อนรับสู่ Drama-3 Thai โมเดลพากย์เสียงภาษาไทยที่รันบนการ์ดจอ 4 GB ได้</textarea>
+    <div class="row">
+      <div>
+        <label for="voice">เสียงอ้างอิง (Voice)</label>
+        <select id="voice"><option value="default">ค่าเริ่มต้น (ไม่มีอ้างอิง)</option></select>
+      </div>
+      <div>
+        <label for="mood">อารมณ์</label>
+        <select id="mood">
+          <option value="neutral">ปกติ</option>
+          <option value="explain_crisp">อธิบายชัดเจน</option>
+          <option value="suspense_low">ลึกลับ</option>
+          <option value="warm_sad">อบอุ่น/เศร้า</option>
+          <option value="action_fast">เร็ว/ตื่นเต้น</option>
+          <option value="urgent_peak">เร่งด่วน</option>
+        </select>
+      </div>
+      <div>
+        <label for="seed">Seed</label>
+        <input type="number" id="seed" value="42">
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button id="btnSpeak" onclick="speak()">🔊 พากย์เสียง</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <div class="card">
+    <label>เพิ่มเสียงอ้างอิง (Voice Cloning) — อัปโหลด WAV 5–12 วินาที + ข้อความที่ตรงกับเสียง</label>
+    <div class="voice-row">
+      <input type="text" id="voiceName" placeholder="ชื่อเสียง (เช่น myvoice)">
+      <input type="text" id="voiceTranscript" placeholder="ข้อความที่ตรงกับเสียงอ้างอิง">
+      <input type="file" id="voiceFile" accept="audio/*">
+      <button class="small-btn" onclick="saveVoice()">💾 บันทึกเสียง</button>
+    </div>
+    <div id="voiceList" class="history"></div>
+  </div>
+
+  <div class="card">
+    <label>ประวัติการพากย์</label>
+    <div id="history" class="history"><span class="tags">ยังไม่มีประวัติ</span></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let history = [];
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/api/health');
+    const d = await r.json();
+    if (d.ok) {
+      $('statusDot').className = 'dot ok';
+      $('statusText').textContent = 'Engine พร้อมใช้งาน (' + (d.engine?.version || '') + ')';
+    } else { throw new Error(); }
+  } catch {
+    $('statusDot').className = 'dot err';
+    $('statusText').textContent = 'Engine ไม่ตอบสนอง — รัน audiocpp_server ก่อน';
+  }
+}
+
+async function loadVoices() {
+  try {
+    const r = await fetch('/api/voices');
+    const d = await r.json();
+    const sel = $('voice');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="default">ค่าเริ่มต้น (ไม่มีอ้างอิง)</option>';
+    (d.voices || []).forEach(v => {
+      const o = document.createElement('option');
+      o.value = v.name; o.textContent = v.name;
+      sel.appendChild(o);
+    });
+    sel.value = cur;
+    renderVoiceList(d.voices || []);
+  } catch {}
+}
+
+function renderVoiceList(voices) {
+  const el = $('voiceList');
+  if (!voices.length) { el.innerHTML = '<span class="tags">ยังไม่มีเสียงที่บันทึกไว้</span>'; return; }
+  el.innerHTML = voices.map(v =>
+    `<div class="history-item"><span>🎤 ${v.name} <span class="tags">${(v.transcript||'').slice(0,60)}</span></span>` +
+    `<button class="small-btn" onclick="deleteVoice('${v.name}')">ลบ</button></div>`
+  ).join('');
+}
+
+async function saveVoice() {
+  const name = $('voiceName').value.trim();
+  const transcript = $('voiceTranscript').value.trim();
+  const file = $('voiceFile').files[0];
+  if (!name || !transcript || !file) { alert('กรอกชื่อ, ข้อความ และเลือกไฟล์เสียงให้ครบ'); return; }
+  const fd = new FormData();
+  fd.append('name', name); fd.append('transcript', transcript); fd.append('file', file);
+  const r = await fetch('/api/voices', { method: 'POST', body: fd });
+  if (r.ok) { $('voiceName').value = ''; $('voiceTranscript').value = ''; $('voiceFile').value = ''; loadVoices(); }
+  else alert('บันทึกไม่สำเร็จ: ' + await r.text());
+}
+
+async function deleteVoice(name) {
+  if (!confirm('ลบเสียง ' + name + '?')) return;
+  await fetch('/api/voices/' + encodeURIComponent(name), { method: 'DELETE' });
+  loadVoices();
+}
+
+async function speak() {
+  const text = $('text').value.trim();
+  if (!text) return;
+  const btn = $('btnSpeak');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>กำลังพากย์...';
+  $('result').innerHTML = '';
+  try {
+    const r = await fetch('/api/tts', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, voice: $('voice').value, mood: $('mood').value, seed: parseInt($('seed').value) || 42 })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.detail || d.error || 'Unknown error');
+    const audio = document.createElement('audio');
+    audio.controls = true; audio.src = d.url + '?t=' + Date.now();
+    $('result').innerHTML = '';
+    $('result').appendChild(audio);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = `เวลา: ${d.wall_s} วิ · ไฟล์: ${d.file}`;
+    $('result').appendChild(meta);
+    history.unshift({ url: d.url, text: text.slice(0, 80), wall: d.wall_s });
+    renderHistory();
+  } catch (e) {
+    $('result').innerHTML = `<div class="error">❌ ${e.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🔊 พากย์เสียง';
+  }
+}
+
+function renderHistory() {
+  const el = $('history');
+  if (!history.length) { el.innerHTML = '<span class="tags">ยังไม่มีประวัติ</span>'; return; }
+  el.innerHTML = history.slice(0, 10).map(h =>
+    `<div class="history-item"><span class="tags">${h.text}</span><audio controls src="${h.url}"></audio></div>`
+  ).join('');
+}
+
+checkHealth();
+loadVoices();
+setInterval(checkHealth, 15000);
+</script>
+</body>
+</html>

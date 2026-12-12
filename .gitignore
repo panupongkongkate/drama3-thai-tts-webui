@@ -1,0 +1,68 @@
+# ---- Model / runtime binaries (หลาย GB — โหลดจาก HuggingFace แทน) ----
+*.gguf
+*.safetensors
+*.onnx
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.zip
+*.7z
+bin/
+runtime/
+
+# ---- Python ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Engine caches / work dirs ----
+.prefill_cache/
+.ref_cache/
+cache/
+scripts/tmp/
+v2/cache/
+v2/orbiq/
+
+# ---- Runtime logs & pid files ----
+*.log
+engine_run.out
+engine_run.err
+webui_run.out
+webui_run.err
+*.pid
+
+# ---- Generated audio + captured voices (ข้อมูลส่วนตัว ห้ามขึ้น git) ----
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+webui/out/
+webui/voices/
+
+# ---- Secrets / local config (ห้าม commit) ----
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+*credential*
+*_token*
+*.secret
+
+# ---- OS / editor ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.obsidian/
+.vscode/
+.idea/
+*.swp
