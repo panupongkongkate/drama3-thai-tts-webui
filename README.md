@@ -35,6 +35,17 @@ WebUI ภาษาไทย + โคลนเสียง สำหรับโ�
 | `drama3.codec_ms` | 6,739–6,799 | 5,497–5,672 |
 | `session.wall_ms` | 45,165–46,184 | **30,080–33,697** |
 
+## ถ้ารันบนการ์ดใหญ่ (วัดจริงบน RTX 3090 24 GB)
+
+ข้อความเดิม 118 ตัวอักษร · เสียง 11.94 วิ · `--mode offline`:
+
+| config | เวลาต่อ request | RTF |
+| --- | --- | --- |
+| ไม่มี `release_prefill_before_codec` | 8.81 / 8.84 / 9.00 → **avg 8.88 วิ** (`prefill_reused_rows 0`) | 0.76× |
+| **มี `release_prefill_before_codec=true`** (ค่าที่ `start_all.ps1` ตั้งให้แล้ว) | **5.31 / 5.37 / 5.38 → avg 5.35 วิ** (`prefill_reused_rows 380`, `backbone_prefill_ms 0`) | **0.45×** |
+
+⇒ บน 3090 ได้ **เร็วกว่า realtime ~2.2 เท่า** และเร็วกว่า GTX 1050 (30–34 วิ) ประมาณ **6 เท่า**; cache อยู่ที่ `.prefill_cache/fish_drama3-prefill/*.cache` (~138 MB ต่อ prompt prefix หนึ่งชุด)
+
 ## เริ่มใช้งาน
 
 ### 1) เตรียมโมเดล + engine
@@ -112,6 +123,13 @@ Copy-Item .\scripts\async_orchestrator.py D:\repos\drama-3-thai-anygpu\scripts\ 
    RuntimeError: Form data requires "python-multipart" to be installed.
    ```
    ใน `webui_run.err` แล้ว uvicorn ออกทันที (พอร์ต 8777 ไม่เปิด) — `start_all.ps1` เวอร์ชันนี้จะ `throw` พร้อมท้าย log แทนการพิมพ์ `ready` ทั้งที่ WebUI ไม่ขึ้น
+
+9. **`release_prefill_before_codec=true` คือสวิตช์ที่ทำให้ reuse ทำงาน** — ถ้าไม่ส่ง option นี้ engine จะ **ไม่เขียน** `.prefill_cache` เลย (`prefill_reused_rows 0`, `backbone_prefill_ms` ~4 วิ บน 3090) แม้จะส่ง `reuse_prefill` / `reuse_reference_prefill` ไปแล้วก็ตาม ⇒ `start_all.ps1` ตั้งให้แล้ว; อย่าลบออก ตรวจว่าทำงานด้วย
+   ```powershell
+   Select-String -Path engine.log -Pattern "prefill_reused_rows|backbone_prefill_ms" | Select-Object -Last 4
+   # ต้องเห็น prefill_reused_rows 380 และ backbone_prefill_ms 0
+   ```
+   cache เกิดขึ้นที่ `.prefill_cache\fish_drama3-prefill\*.cache` (~138 MB ต่อ reference หนึ่งชุด) — ลบทิ้งได้ถ้าเสียงอ้างอิงเปลี่ยน
 
 ## โครงสร้างไฟล์
 

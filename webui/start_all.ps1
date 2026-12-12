@@ -66,7 +66,12 @@ if ($Mode -eq "offline") {
     "--session-option", "fish_drama3.reference_cache_dir=$(Join-Path $Root '.ref_cache')",
     "--session-option", "fish_drama3.reference_cache_slots=8",
     "--session-option", "fish_drama3.codec_async_decode=true",
-    "--session-option", "fish_drama3.codec_batch_frames=4"
+    "--session-option", "fish_drama3.codec_batch_frames=4",
+    # REQUIRED for the disk prefill cache to be used at all: it makes the engine persist the
+    # reference prefix before the codec stage and restore those rows on the next request.
+    # Without it: prefill_reused_rows stays 0, backbone_prefill_ms ~4 s on a 3090 (0.76x RTF)
+    # With it:    prefill_reused_rows 380, backbone_prefill_ms 0 (0.45x RTF)
+    "--session-option", "fish_drama3.release_prefill_before_codec=true"
   )
 }
 
