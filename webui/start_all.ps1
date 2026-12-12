@@ -26,7 +26,10 @@ param(
   [ValidateSet("offline", "streaming")]
   [string]$Mode = "offline",
   [int]$EnginePort = 18781,
-  [int]$WebuiPort = 8777
+  [int]$WebuiPort = 8777,
+  # Enable the disk prefill cache on cards with spare VRAM (see the note below). Off by default
+  # because on a 4 GB card the release path is much slower than the default one.
+  [switch]$ReleasePrefill
 )
 
 $ErrorActionPreference = "Stop"
@@ -66,13 +69,17 @@ if ($Mode -eq "offline") {
     "--session-option", "fish_drama3.reference_cache_dir=$(Join-Path $Root '.ref_cache')",
     "--session-option", "fish_drama3.reference_cache_slots=8",
     "--session-option", "fish_drama3.codec_async_decode=true",
-    "--session-option", "fish_drama3.codec_batch_frames=4",
-    # REQUIRED for the disk prefill cache to be used at all: it makes the engine persist the
-    # reference prefix before the codec stage and restore those rows on the next request.
-    # Without it: prefill_reused_rows stays 0, backbone_prefill_ms ~4 s on a 3090 (0.76x RTF)
-    # With it:    prefill_reused_rows 380, backbone_prefill_ms 0 (0.45x RTF)
-    "--session-option", "fish_drama3.release_prefill_before_codec=true"
+    "--session-option", "fish_drama3.codec_batch_frames=4"
   )
+
+  if ($ReleasePrefill) {
+    # Makes the engine persist the reference prefix and restore it on the next request.
+    # Measured on RTX 3090 (24 GB): 8.88 s -> 5.35 s per 11.9 s utterance (prefill_reused_rows 380,
+    # backbone_prefill_ms 0, cache 138 MB per reference under .prefill_cache\fish_drama3-prefill).
+    # On a GTX 1050 4 GB the same flag made the first request 121 s (vs ~30 s baseline) — that card
+    # already releases prefill by itself, so leave the flag off there.
+    $engineArgs += @("--session-option", "fish_drama3.release_prefill_before_codec=true")
+  }
 }
 
 $env:GGML_CUDA_GRAPHS_PRE_AMPERE = "1"

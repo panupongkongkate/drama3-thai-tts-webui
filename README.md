@@ -41,10 +41,12 @@ WebUI ภาษาไทย + โคลนเสียง สำหรับโ�
 
 | config | เวลาต่อ request | RTF |
 | --- | --- | --- |
-| ไม่มี `release_prefill_before_codec` | 8.81 / 8.84 / 9.00 → **avg 8.88 วิ** (`prefill_reused_rows 0`) | 0.76× |
-| **มี `release_prefill_before_codec=true`** (ค่าที่ `start_all.ps1` ตั้งให้แล้ว) | **5.31 / 5.37 / 5.38 → avg 5.35 วิ** (`prefill_reused_rows 380`, `backbone_prefill_ms 0`) | **0.45×** |
+| ไม่มี `-ReleasePrefill` | 8.81 / 8.84 / 9.00 → **avg 8.88 วิ** (`prefill_reused_rows 0`, `backbone_prefill_ms ~4 วิ`) | 0.76× |
+| **`start_all.ps1 -Mode offline -ReleasePrefill`** | **5.31 / 5.37 / 5.38 → avg 5.35 วิ** (`prefill_reused_rows 380`, `backbone_prefill_ms 0`) | **0.45×** |
 
 ⇒ บน 3090 ได้ **เร็วกว่า realtime ~2.2 เท่า** และเร็วกว่า GTX 1050 (30–34 วิ) ประมาณ **6 เท่า**; cache อยู่ที่ `.prefill_cache/fish_drama3-prefill/*.cache` (~138 MB ต่อ prompt prefix หนึ่งชุด)
+
+> ⚠️ **อย่าเปิด `-ReleasePrefill` บนการ์ด 4 GB**: ทดสอบบน GTX 1050 แล้ว request แรกใช้ **121 วิ** (baseline ~30 วิ) — การ์ด VRAM น้อยปล่อย prefill เองอยู่แล้ว สวิตช์นี้จึงไม่ช่วยและทำให้ช้าลง
 
 ## เริ่มใช้งาน
 
@@ -124,12 +126,14 @@ Copy-Item .\scripts\async_orchestrator.py D:\repos\drama-3-thai-anygpu\scripts\ 
    ```
    ใน `webui_run.err` แล้ว uvicorn ออกทันที (พอร์ต 8777 ไม่เปิด) — `start_all.ps1` เวอร์ชันนี้จะ `throw` พร้อมท้าย log แทนการพิมพ์ `ready` ทั้งที่ WebUI ไม่ขึ้น
 
-9. **`release_prefill_before_codec=true` คือสวิตช์ที่ทำให้ reuse ทำงาน** — ถ้าไม่ส่ง option นี้ engine จะ **ไม่เขียน** `.prefill_cache` เลย (`prefill_reused_rows 0`, `backbone_prefill_ms` ~4 วิ บน 3090) แม้จะส่ง `reuse_prefill` / `reuse_reference_prefill` ไปแล้วก็ตาม ⇒ `start_all.ps1` ตั้งให้แล้ว; อย่าลบออก ตรวจว่าทำงานด้วย
+9. **`release_prefill_before_codec=true` คือสวิตช์ที่ทำให้ disk prefill cache ทำงาน (`-ReleasePrefill`)** — ถ้าไม่ส่ง option นี้ engine จะ **ไม่เขียน** `.prefill_cache` เลย (`prefill_reused_rows 0`, `backbone_prefill_ms` ~4 วิ บน 3090) แม้ส่ง `reuse_prefill` / `reuse_reference_prefill` ไปแล้ว
    ```powershell
+   .\webui\start_all.ps1 -Mode offline -ReleasePrefill   # การ์ด VRAM ใหญ่ (≥8 GB)
    Select-String -Path engine.log -Pattern "prefill_reused_rows|backbone_prefill_ms" | Select-Object -Last 4
    # ต้องเห็น prefill_reused_rows 380 และ backbone_prefill_ms 0
    ```
-   cache เกิดขึ้นที่ `.prefill_cache\fish_drama3-prefill\*.cache` (~138 MB ต่อ reference หนึ่งชุด) — ลบทิ้งได้ถ้าเสียงอ้างอิงเปลี่ยน
+   cache อยู่ที่ `.prefill_cache\fish_drama3-prefill\*.cache` (~138 MB ต่อ reference หนึ่งชุด) — ลบทิ้งได้ถ้าเสียงอ้างอิงเปลี่ยน
+   **บนการ์ด 4 GB ห้ามเปิด**: วัดแล้ว request แรกช้า 121 วิ (baseline ~30 วิ) เพราะการ์ดเล็กปล่อย prefill เองอยู่แล้ว
 
 ## โครงสร้างไฟล์
 
